@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "csv-db-ingestion"
+version = "0.1.0"
+description = "Enterprise CSV to database ingestion service"
+requires-python = ">=3.9"
+dependencies = [
+    "psycopg2-binary>=2.9.0",
+    "pydantic>=2.0.0",
+    "pyyaml>=6.0",
+    "pandas>=1.3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+    "pytest-postgresql>=5.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "--cov=app --cov-report=html --cov-report=term-missing:skip-covered"
+
+[tool.black]
+line-length = 100
+target-version = ["py39"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
