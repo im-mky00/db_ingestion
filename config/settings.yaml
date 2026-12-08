@@ -1,0 +1,14 @@
+# CSV Database Ingestion Configuration
+db_host: "localhost"
+db_port: 5432
+db_name: "csv_ingestion"
+db_user: "postgres"
+db_password: "postgres"
+
+csv_input_path: "data/input/data.csv"
+table_name: "data"
+batch_size: 1000
+encoding: "utf-8"
+
+log_level: "INFO"
+log_file: "logs/ingestion.log"
